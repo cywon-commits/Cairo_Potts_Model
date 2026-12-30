@@ -1,0 +1,1016 @@
+\documentclass[aps,pre,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+
+\definecolor{CairoOrange}{HTML}{C25E2A}
+\definecolor{ColBlue}{HTML}{3A74B0}
+\definecolor{ColGreen}{HTML}{4C9A57}
+\definecolor{ColRed}{HTML}{D14B3C}
+\definecolor{PhaseA}{HTML}{E8C9B4}
+\definecolor{PhaseB}{HTML}{BBD2E2}
+\definecolor{PhaseC}{HTML}{DCDCDC}
+
+\newcommand{\fexp}{f_{\mathrm{exp}}}
+\newcommand{\fmid}{f_{\mathrm{mid}}}
+\newcommand{\cmid}{c_{\mathrm{mid}}}
+\newcommand{\cexp}{c_{\mathrm{exp}}}
+
+\begin{document}
+
+\title{Zero-temperature graph invariants control the finite-temperature phase diagram of the
+antiferromagnetic three-state Potts model on the Cairo lattice}
+
+\author{Changyeon Won}
+\email{cywon@khu.ac.kr}
+\affiliation{Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea}
+
+\date{\today}
+
+\begin{abstract}
+The antiferromagnetic three-state Potts model realizes a colouring problem whose
+two-dimensional behaviour is usually one of two kinds: critical at zero temperature,
+or ordered below a finite temperature. We show that the Cairo pentagonal lattice is
+neither. Its zero-field colouring ensemble has a finite residual entropy and a
+correlation length shorter than one lattice spacing even at $T=0$, although it shares
+the coordination pattern of the diced lattice, which orders. Giving the three states unequal on-site costs $D_2$ and $D_3$ turns this inert
+lattice into a structured one. We show that inside the unfrustrated phase the ground-state energy is a
+minimum, over independent odd-cycle transversals, of functions linear in the costs whose two
+coefficients are graph fractions -- the transversal itself and the smaller side of the
+bipartition it leaves. On Cairo the minimizer is unique up to lattice symmetry and the expensive colour is locked at
+a fraction $1/6$; one further invariant, the frustration density of the best
+two-colouring, places the boundary. Together they fix the zero-temperature phase
+diagram in closed form: the three-colour phase is a kite bounded by $D_2+2D_3=4J$ and
+$2D_2+D_3=4J$, whose two inequivalent corners expose the two kinds of mirror line of the
+cost plane. At finite temperature the model develops a line of
+Ashkin--Teller transitions terminating at a four-state Potts multicritical point, from
+which a first-order line runs to the zero-temperature boundary. The tilt of that
+line reverses at $D_2 = J$ exactly, producing re-entrant three-colour order for
+$D_2 < J$; we show by counting the low-lying excitations of each phase that this
+coincidence is an identity, and that the rate at which the reversal point moves with
+temperature, $D_2^{*}(T) = J + k_BT\ln(3\sqrt2-4)\simeq J-1.416\,k_BT$, is fixed by
+zero-temperature excitation counts; the same counts reproduce the computed first-order line
+at low temperature with no adjustable parameter. Reading the dictionary backwards yields a design protocol with
+certificates of transversal minimality, and a limit on it: in the stripe layouts we examine,
+whether the lattice orders is decided not by the density or the connectivity of the
+frustrating links but by whether the ground state doubles the structural period.
+\end{abstract}
+
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+\label{sec:intro}
+
+The antiferromagnetic three-state Potts model is the canonical lattice realization of a
+colouring problem. At zero temperature its partition function counts the proper
+three-colourings of the lattice graph~\cite{Potts1952,Wu1982}, and its low-temperature
+physics is set by the structure of that colouring ensemble rather than by any ordering
+field. In two dimensions the known outcomes fall into a narrow dichotomy. On the square
+lattice the zero-temperature ensemble is critical, with central charge $c=1$, power-law
+correlations and a residual entropy $\frac32\ln\frac43\simeq 0.4315$ per site~\cite{Lieb1967,Nijs1982}.
+On the diced lattice the model orders at a finite temperature through an entropy-driven
+mechanism~\cite{Kotecky2008,Kotecky2014}. For plane quadrangulations this has been sharpened
+into a criterion, conjectured and checked numerically on eight lattices~\cite{LvPRE2018,LvJPA2018}: lattices of self-dual type are critical at $T=0$
+with $c=1$ and disordered at every $T>0$, while lattices of non-self-dual type order at
+finite temperature in the ferromagnetic three-state Potts class.
+
+The Cairo pentagonal lattice is neither. It is not a quadrangulation, so the rule does not
+apply to it, but it is the natural lattice to ask about: like the diced lattice it
+has two coordinations in the ratio $2\!:\!1$ with no two high-coordination sites adjacent
+(3 and 4 here, 3 and 6 there), but unlike it, it is not bipartite. It
+is non-critical already at $T=0$. Constructing the
+exact zero-temperature colouring transfer matrix on cylinders of circumference $L=4,6,8$,
+we find a correlation length that saturates at $\xi \simeq 0.79$ lattice spacings instead
+of growing in proportion to $L$, together with a residual entropy converging to $0.3743$
+per site (Sec.~\ref{sec:zerofield}). On bipartite lattices the criticality of three-colourings
+is carried by a height representation; odd cycles alone do not forbid one -- the kagome
+ensemble, built of triangles, is critical~\cite{Baxter1970,HuseRutenberg1992} -- so the
+absence of criticality here is a property of the Cairo graph that we establish numerically,
+not one we derive.
+
+What makes the lattice worth studying is what happens when the three colours stop being
+equivalent. We give two of them an on-site cost,
+\begin{equation}
+\mathcal{H} \;=\; J\sum_{\langle ij\rangle}\delta(s_i,s_j)
+\;+\;\sum_i\bigl[D_2\,\delta(s_i,2)+D_3\,\delta(s_i,3)\bigr],
+\label{eq:H}
+\end{equation}
+with $J>0$, and study the plane spanned by $p=D_2/J$ and $q=D_3/J$. The permutation
+symmetry of the three states acts on this plane as $C_{3v}$, so the phase diagram is
+organized by three mirror lines; this structure is not new, and was written down for the
+five-parameter Blume--Emery--Griffiths--Potts space by Berker and
+Wortis~\cite{BerkerWortis1976}. What is new is where we look. Berker and Wortis restricted
+their study to ferromagnetic couplings explicitly, ``so that no sublattice order parameter
+must be introduced'', and mapped the phase diagram only at vanishing odd fields; the later
+work on the square-lattice three-state Potts antiferromagnet in a staggered polarization
+field~\cite{Staggered2004,Staggered2006} considers a staggered field rather than
+uniform, independent state costs. The antiferromagnetic model with two independent state costs -- the
+generic, off-mirror plane -- has not been mapped. Cairo itself has been studied as a
+frustrated magnet for Ising~\cite{Urumov2002,Rojas2012} and Heisenberg
+spins~\cite{Ressouche2009,Rousochatzakis2012,Beauvois2020}, but not, to our knowledge, for
+Potts variables.
+
+Turning on the costs changes the lattice from inert to structured, and the organizing
+observation of this paper is that they couple to it through a few graph numbers. Where the
+ground state is unfrustrated it is a proper three-colouring, so the set of sites carrying
+the expensive colour is precisely an independent \emph{odd-cycle transversal}: deleting it
+leaves a bipartite graph. The remaining two colours tile the two sides of that bipartition,
+and the middle colour goes on the smaller side. The ground-state energy is therefore the lower
+envelope of functions linear in the costs, each with two graph fractions as coefficients;
+where it meets the energy of the best
+frustrated two-colouring, which brings in one further number, the three-colour phase ends
+(Sec.~\ref{sec:T0}). For Cairo all three numbers are elementary and the phase diagram closes
+in a few lines.
+
+At finite temperature the model is far from inert (Sec.~\ref{sec:finiteT}). The fourfold
+ground state supports long-range order along a line of Ashkin--Teller transitions
+($c=1$, $\beta/\nu=1/8$, $\nu$ varying continuously) that ends at a four-state Potts
+multicritical point, beyond which a first-order line runs down to the zero-temperature
+boundary. Neither ingredient is individually unfamiliar -- an Ashkin--Teller line ending at
+a four-state Potts point is textbook topology~\cite{Baxter1982} -- but they appear here in a
+lattice that, left alone, has no transition at all, and their \emph{location} is fixed by the
+zero-temperature combinatorics. The sharpest instance is the tilt of the first-order
+line, which reverses at $D_2 = J$ and produces re-entrant three-colour order below that
+value. We show in Sec.~\ref{sec:pstar} that this is an identity rather than a numerical
+coincidence, and that the rate at which the reversal point moves with temperature follows
+from zero-temperature excitation counts alone.
+
+Finally, a dictionary that reads in one direction can be read in the other.
+Section~\ref{sec:design} turns the analysis into a design protocol that produces a lattice
+together with a certificate that its transversal is minimal, and then shows where design stops: in
+the stripe layouts we examine, thermal order is governed neither by the density of
+frustrating links nor by their connectivity, but by whether the ground state spontaneously
+doubles the structural period.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.47\textwidth}\centering
+\input{fig_cairo.tex}\\[2pt]
+{\small (a) Cairo pentagonal lattice}
+\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}\centering
+\input{fig_square.tex}\\[2pt]
+{\small (b) exact reduction}
+\end{minipage}
+\caption{Exact reduction of the Cairo lattice. (a) Fourfold sites (circles) form a square
+lattice; each edge of that lattice carries one threefold site (squares), and each plaquette
+pairs the two threefold sites on a pair of opposite edges (thick orange bonds), the pairing
+direction alternating in a checkerboard. (b) Drawn on the undistorted square lattice the
+same graph is manifest: the non-bipartite pentagonal lattice is a bipartite square lattice
+decorated by paired edge sites, and all of its odd cycles pass through the orange bonds.
+Integrating out the threefold sites is an identity, not an approximation, and leaves a
+four-site plaquette model on the square lattice of fourfold sites.}
+\label{fig:cairo}
+\end{figure*}
+
+\section{Model and exact reduction}
+\label{sec:model}
+
+\subsection{Cost plane and its symmetry}
+
+In Eq.~\eqref{eq:H} the three states are distinguished only by their on-site costs, so the
+physically meaningful object is the pair of differences, and we take colour 1 as the free
+reference. A permutation of the three colours maps the plane $(p,q)$ to itself as the point
+group $C_{3v}$: three mirror lines $p=0$, $q=0$ and $p=q$, meeting at the symmetric point.
+Each mirror line consists of \emph{two inequivalent rays}, however, because the odd colour
+out may be the cheap one or the expensive one, and these are not related by any permutation.
+In Blume--Capel language~\cite{BEG1971} the two rays are the two signs of the crystal
+field; what is specific to the antiferromagnet is that they behave differently, at $T=0$
+(Sec.~\ref{sec:T0}) and at finite temperature (Sec.~\ref{sec:finiteT}).
+
+\subsection{Integrating out the threefold sites}
+
+Cairo has sites of coordination three and four in a $2\!:\!1$ ratio, with no two fourfold
+sites adjacent. That ratio is not an accident of the lattice: for a periodic planar tiling,
+Euler's relation forces $2/\langle n_f\rangle + 2/\langle z\rangle = 1$ between the mean
+face size and the mean coordination, so an all-pentagon tiling requires
+$\langle z\rangle = 10/3$, and mixing coordinations 3 and 4 in the ratio $2\!:\!1$ is the
+solution with the smallest maximum coordination (3 and 6 in the ratio $8\!:\!1$ also works).
+The same relation forbids an all-heptagon tiling with $z\ge3$ in the plane, which would
+need $\langle z\rangle = 14/5$.
+
+The threefold sites come in isolated pairs, each pair joined by one bond and coupled to
+four fourfold sites, so they can be summed over exactly, one pair at a time. The
+partition function becomes a four-site plaquette model on the square lattice of fourfold
+sites $\{a_i\}$,
+\begin{equation}
+Z=\sum_{\{a\}}\prod_i e^{-E_{a_i}/T}\prod_{\text{plaq}}
+W\!\left(a_{00},a_{10},a_{01},a_{11}\right),
+\label{eq:plaq}
+\end{equation}
+where $E=(0,p,q)$, energies and temperature are measured in units of $J$ ($k_B=1$), and $W$
+is the trace over the colours $b,b'$ of the two paired threefold sites of the plaquette,
+\begin{align}
+W_{\parallel} = \!\!\sum_{b,b'}\!\exp\Bigl\{-\tfrac1T\bigl[&E_b+E_{b'}
++\delta_{b,a_{00}}+\delta_{b,a_{10}} \nonumber\\
+&+\delta_{b',a_{01}}+\delta_{b',a_{11}}+\delta_{b,b'}\bigr]\Bigr\},
+\label{eq:W}
+\end{align}
+with the obvious replacement when the plaquette pairs its vertical rather than horizontal
+edges. This is the classical decoration transformation~\cite{Fisher1959,Syozi1972}, used
+for the Ising model on the same lattice in Refs.~\cite{Urumov2002,Rojas2012}, applied here
+to a pair of three-state variables; it is exact at every temperature and reduces the
+number of variables by a factor three. Figure~\ref{fig:cairo} shows what it does geometrically: the
+non-bipartite pentagonal lattice becomes a bipartite square lattice whose plaquettes carry
+the odd-cycle structure as a discrete orientation variable. All of our exact
+transfer-matrix results use Eq.~\eqref{eq:plaq}.
+
+\section{The lattice without costs}
+\label{sec:zerofield}
+
+At $p=q=0$ the model is the plain antiferromagnetic three-state Potts model and its $T=0$
+ensemble is the set of proper three-colourings. In the plaquette representation this limit
+is itself a transfer matrix with integer entries,
+$W(a_{00},a_{10},a_{01},a_{11})=\#\{(b,b'): b\notin\{a_{00},a_{10}\},\,
+b'\notin\{a_{01},a_{11}\},\,b\neq b'\}$, which we diagonalize exactly on cylinders.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.92\columnwidth,height=5.0cm,
+  xlabel={cylinder circumference $L$},
+  ylabel={$\xi$ \ (lattice spacings)},
+  xmin=3,xmax=9,ymin=0,ymax=2.2,xtick={4,6,8},
+  ylabel near ticks, xlabel near ticks,
+  legend style={at={(0.03,0.97)},anchor=north west,draw=none,fill=none,font=\footnotesize},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+\addplot[CairoOrange,mark=*,thick] coordinates {(4,0.8266)(6,0.7913)(8,0.7872)};
+\addlegendentry{Cairo, $T=0$}
+\addplot[black!45,dashed,thick,domain=3:9] {0.2*x};
+\addlegendentry{critical behaviour $\xi\propto L$}
+\end{axis}
+\end{tikzpicture}
+\caption{Zero-field Cairo is not critical even at $T=0$. The correlation length of the exact
+three-colouring transfer matrix saturates at $\xi\simeq0.79$ instead of growing with the
+cylinder circumference; a critical ensemble would grow linearly, as the dashed line (of
+arbitrary slope) indicates. The residual
+entropy converges at the same time to $s_0=0.3743$ per site
+($0.375012$, $0.374355$, $0.374333$ for $L=4,6,8$). Cairo therefore belongs to neither
+class of the quadrangulation rule~\cite{LvPRE2018,LvJPA2018}: it is disordered at $T=0$
+with a correlation length below one lattice spacing.}
+\label{fig:xi}
+\end{figure}
+
+Figure~\ref{fig:xi} shows the result. The correlation length does not grow with $L$; it
+settles at $\xi\simeq0.79$ spacings of the fourfold square lattice, changing by $0.5\%$
+between $L=6$ and $L=8$,
+while the residual entropy converges to $s_0 = 0.3743$. A critical ensemble on a cylinder
+has $\xi \propto L$, so this is a positive statement of non-criticality rather than a
+failure to find a transition. Table~\ref{tab:three} places Cairo beside the two lattices it
+is usually compared with.
+
+\begin{table}[t]
+\caption{Zero-field behaviour of three lattices. Cairo realizes a third
+possibility: a colouring ensemble that is neither critical at $T=0$ nor ordered at finite
+temperature, although it has the coordination pattern of the diced lattice.}
+\label{tab:three}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+lattice & $T=0$ ensemble & $T>0$ \\
+\hline
+square & critical, $c=1$, $s_0\simeq0.4315$ & disordered \\
+diced   & long-range ordered & ordered below $T_c$ \\
+Cairo & non-critical, $s_0=0.3743$ & disordered \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{Zero temperature with costs: two graph invariants}
+\label{sec:T0}
+
+\subsection{The dictionary}
+
+Suppose the ground state is unfrustrated (for Cairo, Sec.~\ref{sec:closed} gives the region
+where it is). It is then a proper three-colouring. Order the two costed colours by price,
+$\cmid=\min(p,q)$ and $\cexp=\max(p,q)$, and let $\mathcal T$ be the set of
+sites carrying the expensive colour. Deleting $\mathcal T$ leaves a graph properly coloured with
+the other two colours, i.e.\ bipartite; and since two expensive sites are never adjacent,
+$\mathcal T$ is independent. Conversely any independent odd-cycle transversal
+supports such a colouring. The middle colour then occupies one side of the remaining
+bipartition, and it is cheaper to use the smaller side. Hence
+\begin{equation}
+\frac{E_0}{N}\;=\;\min_{\mathcal T}\Bigl[\fmid(\mathcal T)\,\cmid+\fexp(\mathcal T)\,\cexp\Bigr],
+\label{eq:env}
+\end{equation}
+with $\fexp(\mathcal T)=|\mathcal T|/N$ and $\fmid(\mathcal T)$ the sum, over the connected components of
+$G\setminus\mathcal T$, of the smaller side of each component's bipartition, divided by $N$. The energy is linear in the costs with these two fractions as the only
+coefficients; within each ordering sector it is the lower envelope of a finite family of
+planes, one per competing transversal (Fig.~\ref{fig:oct}), and the two sectors $p\le q$
+and $p\ge q$ are mirror images under the exchange of colours 2 and 3. The ordering matters:
+which colour plays the expensive role switches across the mirror $p=q$, and an expression
+derived in one sector cannot be continued into the other. Nor need the minimizer be a
+\emph{minimum} transversal: enlarging $\mathcal T$ can shrink $\fmid$ enough to pay for
+itself. In a tree made of a hub with ten leaves joined to a second hub with ten leaves, the
+minimum transversal is empty and $E=11\cmid$, yet putting the expensive colour on one hub
+gives $E=\cmid+\cexp$, lower whenever $\cexp<10\,\cmid$.
+
+The content of Eq.~\eqref{eq:env} is that the costs see the lattice only through
+\emph{adjacency}. Periodicity, planarity and embeddability may all be discarded, and we
+have verified the identification on ten structures including non-planar random graphs. It
+also explains the contrast that motivated this study. Cairo and the diced lattice have the
+same kind of degree composition -- two coordinations ($3,4$ and $3,6$) in a $2\!:\!1$ ratio,
+no two high-coordination sites adjacent -- yet diced is bipartite, its transversal is empty,
+and the larger cost never enters its zero-temperature phase diagram at all.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Latex]
+\tikzset{s/.style={circle,draw=black,inner sep=1.6pt},
+         f/.style={circle,draw=black,fill=ColRed,inner sep=1.6pt}}
+\begin{scope}
+  \draw[black!55] (0,1.5)--(1.1,0.8)--(0.7,-0.5)--(-0.7,-0.5)--(-1.1,0.8)--cycle;
+  \draw[black!55] (0,1.5)--(0,0.35) (0,0.35)--(-0.7,-0.5);
+  \node[f] at (0,1.5) {};
+  \node[s] at (1.1,0.8) {}; \node[s] at (0.7,-0.5) {};
+  \node[s] at (-0.7,-0.5) {}; \node[s] at (-1.1,0.8) {}; \node[s] at (0,0.35) {};
+  \node[font=\footnotesize] at (0,-1.25) {odd cycles present};
+\end{scope}
+\draw[->,CairoOrange,very thick] (1.75,0.4)--(2.55,0.4);
+\node[font=\footnotesize,CairoOrange] at (2.15,0.85) {remove $\mathcal T$};
+\begin{scope}[xshift=4.3cm]
+  \draw[black!55] (1.1,0.8)--(0.7,-0.5)--(-0.7,-0.5)--(-1.1,0.8);
+  \draw[black!55] (0,0.35)--(-0.7,-0.5);
+  \node[s,fill=ColGreen!70] at (1.1,0.8) {}; \node[s,fill=ColBlue!65] at (0.7,-0.5) {};
+  \node[s,fill=ColGreen!70] at (-0.7,-0.5) {}; \node[s,fill=ColBlue!65] at (-1.1,0.8) {};
+  \node[s,fill=ColBlue!65] at (0,0.35) {};
+  \node[font=\footnotesize] at (0,-1.25) {bipartite: two colours suffice};
+\end{scope}
+\end{tikzpicture}
+\caption{The dictionary. In an unfrustrated ground state the sites carrying the expensive
+colour (red) form an independent odd-cycle transversal; here the red site lies on both odd
+cycles (the outer pentagon and the inner five-cycle), and removing it leaves a bipartite
+graph whose two sides take the two cheaper colours, the middle colour (green) going on the
+smaller side. The ground-state energy is then linear in the costs with the transversal fraction
+$\fexp$ and the smaller-side fraction $\fmid$ as its only coefficients.}
+\label{fig:oct}
+\end{figure}
+
+\subsection{Cairo in closed form}
+\label{sec:closed}
+
+\begin{figure*}[t]
+\centering
+\input{fig_states.tex}
+\caption{The two zero-temperature states that compete on Cairo, drawn on the square lattice
+of Fig.~\ref{fig:cairo}(b) (circles: fourfold sites; squares: threefold sites). (a) Three-colour
+state: the expensive colour occupies one sublattice $\alpha$ of the fourfold sites, the other
+sublattice $\beta$ alternates the two cheaper colours, and every threefold site takes the
+colour left over by its two fourfold neighbours; no bond is frustrated. (b) Two-colour state:
+the middle colour on every fourfold site, the free colour on every threefold site, and every
+pairing bond frustrated. Rings mark the lowest excitations used in Sec.~\ref{sec:pstar}.
+Solid rings, kind (1): in (a) an $\alpha$ site leaves the expensive colour, in (b) a threefold
+site enters it. Dashed outlines, kind (2): the two costed colours are exchanged on an isolated
+$\beta$ site or on an $\alpha$ site with its two middle-colour neighbours in (a), and on one
+fourfold site in (b).}
+\label{fig:states}
+\end{figure*}
+
+For Cairo the minimization in Eq.~\eqref{eq:env} can be carried out by hand
+(Fig.~\ref{fig:states}). Label the two
+sublattices of the fourfold square lattice $\alpha$ and $\beta$. Putting the expensive colour on all
+of $\alpha$ makes every threefold site adjacent to exactly one $\alpha$ and one $\beta$ site,
+so its colour is forced to be the complement, within the two cheap colours, of its $\beta$
+neighbour; the pairing bond then requires the two $\beta$ sites of each plaquette to differ,
+which is exactly an antiferromagnetic two-colouring of the $\beta$ sublattice. This
+transversal is minimal: every pentagon must contain a transversal site, there are
+$2N/3$ pentagons, and a site touches at most four of them, so $|\mathcal T|\ge N/6$, with equality
+only if every pentagon is hit exactly once by a fourfold site, i.e.\ only for $\mathcal T=\alpha$ or
+$\mathcal T=\beta$.
+Minimality of $\fexp$ is not yet minimality of the energy, since a larger transversal
+could shrink $\fmid$; but the free-colour set is independent, every pentagon holds at most
+two of its sites, and at most one site of each threefold pair can belong to it, so
+$4n_4+3n_3\le 4N/3$ and $n_3\le N/3$ give a free-colour fraction $n_1\le5/12$. Hence
+$E/N\ge \cmid(1-n_1)+(\cexp-\cmid)\fexp\ge
+\tfrac5{12}\cmid+\tfrac16\cexp$, which the construction attains. Since
+$G\setminus\alpha$ is connected and its two sides are equal, the three-colour ground state is
+exactly fourfold degenerate. Counting gives
+\begin{equation}
+\fexp=\tfrac16,\quad \fmid=\tfrac{5}{12},\quad
+\frac{E_{\text{Potts}}}{N}=\frac{5\,\cmid}{12}+\frac{\cexp}{6},
+\label{eq:potts}
+\end{equation}
+with no frustrated bonds; for $q\ge p$ this reads $5p/12+q/6$. The competing two-colour
+state abandons the expensive colour and accepts frustration. Its frustration density is the
+Ising-antiferromagnet ground-state energy of the same graph, $b_{\min}=1/3$ per site: every
+pentagon needs a frustrated bond and a bond borders two pentagons. For
+$\cmid>0$ the optimum puts the middle colour on all fourfold sites (a fraction
+$1/3$) and the free colour on all threefold sites, every pairing bond frustrated, and
+ground-state counts on small tori find no other,
+\begin{equation}
+\frac{E_{M}}{N}=\frac{\cmid}{3}+b_{\min},\qquad b_{\min}=\frac13 ,
+\label{eq:M}
+\end{equation}
+while the one-colour state has $E_U/N=5/3$. Equating these gives
+\begin{equation}
+\cmid+2\cexp=4\ \ (3\!\to\!2),\qquad
+\cmid=4\ \ (2\!\to\!1).
+\label{eq:bound}
+\end{equation}
+In the original coordinates the three-colour phase is the kite bounded by $p+2q=4$ (for
+$q\ge p$) and $2p+q=4$ (for $p\ge q$), with corners $(0,0)$, $(2,0)$, $(4/3,4/3)$ and $(0,2)$; the
+two-colour region splits along the mirror into a phase using colours $\{1,2\}$ and one using
+$\{1,3\}$; and the one-colour phase needs both costs above $4$ (Fig.~\ref{fig:phase0}).
+We have confirmed every region by exact zero-temperature (min-plus) transfer matrices on
+cylinders of circumference $L=4$ and $6$, which agree with each other and with
+Eqs.~\eqref{eq:potts}--\eqref{eq:M} to all digits in both sectors, e.g.\ $E_0/N=1/3$ at
+$(p,q)=(3,0)$ and $2/3$ at $(5,1)$; a ground-state count on the same cylinders gives zero
+residual entropy in both phases off the mirror lines.
+
+Three features deserve emphasis. First, $\fexp=1/6$ throughout the three-colour phase: the
+amount of the expensive colour is fixed by the graph and does not respond to the costs at
+all. Second, the boundary of that phase needs one invariant more than its energy does. On a
+cost axis Eq.~\eqref{eq:bound} reduces to $c_c=b_{\min}/\fexp=2$: the vertex transversal
+sets how much the three-colour state pays, the edge transversal $b_{\min}$ sets what the
+alternative costs, and the two are independent properties of the graph. The independence is
+not only formal. Truncating the diced lattice -- replacing each site by a polygon with as
+many corners as its coordination -- gives a planar lattice of coordination three whose only
+odd faces are the triangles that replace the threefold sites, sharing neither sites nor
+bonds. Each triangle costs one transversal site or one frustrated bond, whereas on Cairo one
+fourfold site cuts four pentagons and one bond only two. Exact CP-SAT ground states on tori of
+$192$ and $432$ sites give $\fexp=1/6$ and $\fmid=5/12$, exactly as on Cairo, and hence the
+same ground-state energy throughout the three-colour phase, but $b_{\min}=1/6$ and $c_c=1$:
+the three-colour phase is the square $\cexp<1$, half as far out as Cairo's kite
+(Fig.~\ref{fig:phase0}). Composition and boundary are separate properties of the graph.
+
+Third, the two
+kinds of corner are not equivalent. Where the two \emph{cheap} colours are degenerate (the
+corner $(2,0)$), the three-colour phase ends when the odd colour costs $2J$ more than the
+pair; where the two \emph{expensive} colours are degenerate (the corner $(4/3,4/3)$), it ends
+when the pair costs $4J/3$ more than the odd colour. This is the
+inequivalence of the two kinds of mirror ray anticipated in Sec.~\ref{sec:model}, already
+visible at $T=0$. The shape follows from the competing state: equating
+$\fmid \cmid+\fexp \cexp$ with $g\,\cmid+b_{\min}$ gives
+$\cexp=c_c+s\,\cmid$ with $s=(g-\fmid)/\fexp$. On Cairo the
+two-colour state puts the middle colour on $g=1/3<\fmid$ of the sites, so $s=-1/2$, the
+boundary leans inward and the mirror corner falls at $c_c/(1-s)=4/3$. On the truncated
+diced lattice the state just beyond the boundary frustrates only half of the triangles and
+keeps $g=\fmid$, so $s=0$ and the corner is square, at $(c_c,c_c)=(1,1)$. The outer boundary $\cmid=4$, finally, is the maximum
+coordination: a single middle-colour site in the one-colour state relieves four frustrated
+bonds. At $\cmid=4$ the one-colour state, the two-colour state and every state
+in between that places the middle colour on fourfold sites are degenerate.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{axis}[width=0.95\columnwidth,height=0.95\columnwidth,
+  xlabel={$p=D_2/J$}, ylabel={$q=D_3/J$},
+  xmin=0,xmax=5.5,ymin=0,ymax=5.5,
+  ylabel near ticks,xlabel near ticks,
+  tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\fill[PhaseA] (axis cs:0,0)--(axis cs:2,0)--(axis cs:1.3333,1.3333)--(axis cs:0,2)--cycle;
+\fill[PhaseB] (axis cs:0,2)--(axis cs:1.3333,1.3333)--(axis cs:4,4)--(axis cs:4,5.5)--(axis cs:0,5.5)--cycle;
+\fill[PhaseB!55] (axis cs:2,0)--(axis cs:5.5,0)--(axis cs:5.5,4)--(axis cs:4,4)--(axis cs:1.3333,1.3333)--cycle;
+\fill[PhaseC] (axis cs:4,4)--(axis cs:5.5,4)--(axis cs:5.5,5.5)--(axis cs:4,5.5)--cycle;
+\addplot[CairoOrange,very thick] coordinates {(0,2)(1.3333,1.3333)(2,0)};
+\addplot[CairoOrange,very thick] coordinates {(4,5.5)(4,4)(5.5,4)};
+\addplot[black!60,thick] coordinates {(1.3333,1.3333)(4,4)};
+\addplot[black!45,dashed] coordinates {(0,0)(1.3333,1.3333)};
+\addplot[black,thick,densely dotted] coordinates {(1,0)(1,1)(0,1)};
+\addplot[only marks,mark=*,mark size=1.3pt,black] coordinates {(1.3333,1.3333)(2,0)(0,2)};
+\node[font=\footnotesize] at (axis cs:0.42,1.40) {Potts};
+\node[font=\footnotesize,align=center] at (axis cs:1.30,4.10) {$M_{12}$\\(colours 1,2)};
+\node[font=\footnotesize,align=center] at (axis cs:4.10,1.40) {$M_{13}$\\(colours 1,3)};
+\node[font=\footnotesize] at (axis cs:4.75,4.75) {$U$};
+\node[font=\footnotesize,CairoOrange,anchor=south west] at (axis cs:0.12,2.05) {$p+2q=4$};
+\node[font=\footnotesize,CairoOrange,anchor=west] at (axis cs:2.08,0.55) {$2p+q=4$};
+\node[font=\footnotesize,black!60,rotate=45,anchor=south,yshift=2pt] at (axis cs:2.85,2.85) {mirror $p=q$};
+\end{axis}
+\end{tikzpicture}
+\caption{Zero-temperature phase diagram of Cairo in the cost plane, from
+Eqs.~\eqref{eq:potts}--\eqref{eq:bound}, confirmed by exact transfer matrices. The
+three-colour (Potts) phase is a kite with corners $(2,0)$, $(4/3,4/3)$ and $(0,2)$ (dots); the
+expensive-colour fraction is locked at $1/6$ throughout it, the expensive role passing from
+colour 3 to colour 2 across the mirror. Outside, the frustrated two-colour phase uses the two
+cheapest colours, $\{1,2\}$ above the mirror and $\{1,3\}$ below, and the two meet on the
+mirror (solid grey). The one-colour phase $U$ requires both costs to exceed the maximum
+coordination $4$. The diagram is symmetric under $p\leftrightarrow q$; the two kinds of
+corner, on the axes and on the mirror, are inequivalent under the full $C_{3v}$. Dotted:
+the three-colour region of the truncated diced lattice, which has the same composition
+($\fexp=1/6$, $\fmid=5/12$) but $c_c=1$.}
+\label{fig:phase0}
+\end{figure}
+
+\section{Finite temperature}
+\label{sec:finiteT}
+
+The three zero-temperature phases differ in how many colours they use, which is not a
+symmetry: at any $T>0$ all three colours appear with finite density. What can order is the
+lattice. The three-colour ground state is fourfold degenerate with zero residual entropy
+(Sec.~\ref{sec:closed}), and the choice among the four breaks the square-lattice symmetry.
+Writing $\sigma=(4/N_A)\sum_i\delta(a_i,1)(-1)^{x_i}$ over the fourfold sites, and $\tau$
+likewise with $(-1)^{y_i}$, the broken symmetry is the lattice $D_4$ acting on the pair,
+i.e.\ Ashkin--Teller. For $\cmid>0$ the two-colour ground state is translation
+invariant and non-degenerate, so that phase is disordered. (On a cost axis beyond the kite,
+where the two retained colours are both free, it becomes the extensively degenerate Ising
+antiferromagnet of Cairo instead.)
+
+\subsection{The phase diagram at $p=1$}
+
+Figure~\ref{fig:pd1} shows the result of exact transfer matrices on cylinders up to
+$L=10$ combined with parallel-tempering Monte Carlo up to $L=48$. The continuous line has
+$c=1.00\pm0.01$ and $\beta/\nu=1/8$ with $\nu$ varying continuously along it, the signature
+of an Ashkin--Teller line. It terminates at a four-state Potts multicritical point at
+$(q^{*},T^{*})\simeq(1.48,0.140)$, where $x_P\to1/8$ and $\nu\to2/3$, and beyond it a
+first-order line descends almost vertically to the zero-temperature boundary $q=3/2$,
+with a density jump $\Delta n_3$ that falls from $1/6$ and vanishes at the multicritical
+point. Ordering is strongest at small $q$ and weakest near the mirror $q=p=1$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\columnwidth,height=5.6cm,
+  xlabel={$q=D_3/J$}, ylabel={$T/J$},
+  xmin=0,xmax=1.62,ymin=0,ymax=0.30,
+  ylabel near ticks,xlabel near ticks,
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  legend style={at={(0.98,0.97)},anchor=north east,draw=none,fill=none,font=\footnotesize}]
+\addplot[CairoOrange,very thick,mark=*,mark size=1.1pt] coordinates {
+ (0.0,0.2578)(0.2,0.2454)(0.4,0.2233)(0.6,0.1919)(0.8,0.1487)
+ (1.0,0.1121)(1.2,0.1321)(1.3,0.1441)(1.4,0.1510)(1.44,0.1501)
+ (1.46,0.1442)(1.47,0.1425)(1.48,0.1401)};
+\addlegendentry{Ashkin--Teller line}
+\addplot[ColBlue,very thick,dashed] coordinates {
+ (1.48,0.1401)(1.4927,0.12)(1.4975,0.10)(1.49945,0.08)(1.49995,0.06)(1.5,0.0)};
+\addlegendentry{first order}
+\addplot[only marks,mark=square*,mark size=2.0pt,black] coordinates {(1.48,0.1401)};
+\addlegendentry{4-state Potts point}
+\node[font=\footnotesize] at (axis cs:0.50,0.060) {ordered};
+\node[font=\footnotesize] at (axis cs:0.33,0.285) {disordered};
+\node[font=\footnotesize] at (axis cs:1.565,0.045) {$M$};
+\end{axis}
+\end{tikzpicture}
+\caption{Finite-temperature phase diagram at $p=1$. A line of Ashkin--Teller transitions
+($c=1$, $\beta/\nu=1/8$, continuously varying $\nu$) bounds the ordered three-colour phase
+and ends at a four-state Potts multicritical point; from there a first-order line runs
+nearly vertically down to the zero-temperature boundary $q=3/2$. The dip near $q=1$ is the
+mirror ray $p=q$, where the two costed colours are degenerate and the order is replaced by
+a nematic phase with residual entropy $\ln2/4$ per site.}
+\label{fig:pd1}
+\end{figure}
+
+\subsection{The two kinds of mirror ray}
+\label{sec:mirror}
+
+On the mirror $p=q$ the two costed colours are exactly degenerate, and the ground state
+maximizes the free colour alone. Its set is the colour-1 set of the three-colour ground
+state, a fraction $5/12$, and what it leaves behind falls apart: each $\beta$ site of the
+middle colour becomes isolated, and each $\alpha$ site keeps only its two threefold
+neighbours of the middle colour, a three-site star. These $3N_A/4$ components can each swap
+colours 2 and 3 independently, so
+\begin{equation}
+s_0=\frac{3N_A/4}{3N_A}\,\ln 2=\tfrac14\ln 2\ \ \text{per site},
+\end{equation}
+which the transfer matrix reproduces as $(1.5L+1)\ln2/6L$ at circumference $L=4\ldots10$,
+the extra $\ln2$ per ring coming from sliding the colour-1 rows. At finite temperature a
+nematic phase in which only one of $\sigma,\tau$ orders survives (Monte Carlo at $q=p=1$:
+$\langle(\sigma^2-\tau^2)^2\rangle\approx0.8$ at low temperature, Binder cumulant of the
+nematic order tending to $2/3$). The other mirror rays behave completely differently: on the segments of $p=0$ and $q=0$ inside the kite
+the residual entropy is exactly zero. The asymmetry is the one anticipated in
+Sec.~\ref{sec:model}. A mirror ray on which the two \emph{expensive} colours are degenerate
+frees everything outside the free-colour set, whereas on one where the two \emph{cheap}
+colours are degenerate the energy fixes only the transversal, which is $\alpha$ or $\beta$,
+and the connected remainder admits just its two colourings. Since
+the six rays of the hexagon fall into two orbits of three under permutations, and we have
+measured one ray of each, it follows without further computation that the nematic phase
+occupies three alternating rays.
+
+\subsection{Re-entrance, and why it stops at $D_2=J$}
+\label{sec:pstar}
+
+The topology of Fig.~\ref{fig:pd1} survives away from $p=1$, but its geometry does not. At
+$p=0.3$ the same Ashkin--Teller line and four-state Potts point are found, yet the
+first-order line bends the other way: $q_c(T)$ rises from $1.850$ at $T\to0$ to $1.898$ at
+$T=0.12$, so that for $1.85<q\lesssim1.96$ the three-colour phase is \emph{re-entrant} --
+disordered at low temperature, ordered at intermediate temperature, disordered again above
+(Fig.~\ref{fig:reentrance}). An independent thermodynamic-integration Monte Carlo at
+$q=1.87$ places the coexistence at $T=0.0900(L{=}32)$ against $0.0891$ from the transfer
+matrix, so the effect is not an artefact of one method.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\columnwidth,height=5.2cm,
+  xlabel={$q=D_3/J$}, ylabel={$T/J$},
+  xmin=1.80,xmax=2.02,ymin=0,ymax=0.21,
+  ytick={0,0.05,0.10,0.15,0.20}, scaled y ticks=false,
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  ylabel near ticks,xlabel near ticks,
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  legend style={at={(0.5,-0.30)},anchor=north,legend columns=2,
+                draw=none,fill=none,font=\footnotesize}]
+\addplot[ColBlue,very thick,dashed] coordinates {
+ (1.850,0.0)(1.851,0.04)(1.855,0.06)(1.864,0.08)(1.878,0.10)(1.898,0.12)};
+\addlegendentry{first order, $p=0.3$}
+\addplot[CairoOrange,very thick] coordinates {(1.898,0.12)(1.90,0.1278)(1.93,0.1396)(1.96,0.150)};
+\addlegendentry{continuous}
+\addplot[CairoOrange,very thick] coordinates {(1.80,0.2080)(1.83,0.1990)(1.85,0.1920)(1.87,0.1842)(1.90,0.1712)(1.93,0.1556)(1.96,0.150)};
+\addplot[only marks,mark=square*,mark size=2.0pt,black] coordinates {(1.90,0.125)};
+\node[font=\footnotesize] at (axis cs:1.828,0.095) {ordered};
+\node[font=\footnotesize] at (axis cs:1.990,0.030) {$M$};
+\draw[<->,thick,black!70] (axis cs:1.87,0.094)--(axis cs:1.87,0.180);
+\node[font=\footnotesize,anchor=west,align=left] at (axis cs:1.876,0.062)
+  {re-entrant\\window};
+\end{axis}
+\end{tikzpicture}
+\caption{Re-entrance at $p=0.3$. The first-order line now tilts to larger $q$ with
+increasing temperature, so a vertical cut at fixed $q$ inside the window crosses from the
+two-colour phase into the ordered three-colour phase and out again (at $q=1.87$, for
+$0.09<T<0.18$). The tilt is fixed by the sign of the entropy difference between the phases;
+it reverses at $D_2=J$ exactly. The square marks the approximate end of the first-order
+line, where the density jump vanishes ($T\approx0.12$--$0.14$).}
+\label{fig:reentrance}
+\end{figure}
+
+The direction in which the line bends is not an independent piece of information. Along
+coexistence,
+\begin{equation}
+\frac{dq_c}{dT}=\frac{\Delta s}{\Delta n_3},\qquad
+\Delta n_3=n_3^{\text{Potts}}-n_3^{M}=\fexp=\tfrac16>0,
+\label{eq:cc}
+\end{equation}
+so the direction of the tilt is the sign of $\Delta s=s_{\text{Potts}}-s_M$ alone. Both
+phases have zero residual entropy, so at low temperature $\Delta s$ is carried entirely by
+each phase's lowest excitations, and the phase that gains entropy faster expands on
+heating. The low-lying excitations can all be written down.
+
+In the three-colour phase the cheapest moves are of two kinds. One takes an $\alpha$ site out
+of the expensive colour: it has four threefold neighbours, two of each cheaper colour, so
+switching it to the free colour creates two frustrated bonds and saves $q$. The other swaps
+colours 2 and 3 on one of the components left after removing the free-colour sites
+(Sec.~\ref{sec:closed} and Sec.~\ref{sec:mirror}): an isolated $\beta$ site, or an $\alpha$ site with its
+two middle-colour neighbours. On the coexistence line $p+2q=4$,
+\begin{align}
+\Delta_{\text{Potts}}^{(1)}&=2-q=\tfrac{p}{2}, & g&=\tfrac{N}{6},\nonumber\\
+\Delta_{\text{Potts}}^{(2)}&=q-p=2-\tfrac{3p}{2}, & g&=\tfrac{N}{4}.
+\label{eq:gapP}
+\end{align}
+In the two-colour phase one move is the reverse of the first: promote to the expensive colour
+a threefold site, which carries one frustrated bond, paying $q$ and relieving the bond; the
+other recolours a fourfold site from the middle to the expensive colour, which costs $q-p$
+and frustrates nothing,
+\begin{align}
+\Delta_{M}^{(1)}&=q-1=1-\tfrac{p}{2}, & g&=\tfrac{2N}{3},\nonumber\\
+\Delta_{M}^{(2)}&=q-p=2-\tfrac{3p}{2}, & g&=\tfrac{N}{3}.
+\label{eq:gapM}
+\end{align}
+Figure~\ref{fig:states} shows all four moves.
+We verified by exhaustive enumeration of all one-, two- and three-site modifications of both
+ground states on $4\times4$ and $6\times4$ tori that these are the lowest excitations, with
+exactly these gaps and degeneracies (at $p=1$ on the $4\times4$ torus: $20=5N/12$ states in
+the three-colour phase and $48=N$ in the two-colour phase, all at gap $1/2$).
+
+Because the excitations are local and independent at low density, each phase has
+$f=e_0-T\sum_k \gamma_k e^{-\Delta_k/T}$ per site with $\gamma_k=g_k/N$, and since
+$e_{\text{Potts}}-e_M=\fexp\,(q-q_0)$ with $q_0=2-p/2$, equating the two free energies gives
+the coexistence line
+\begin{equation}
+q_c(T)=q_0+\frac{T}{\fexp}\Bigl[\sum_{k}\gamma^{\text{Potts}}_k e^{-\Delta^{\text{Potts}}_k/T}
+-\sum_{k}\gamma^{M}_k e^{-\Delta^{M}_k/T}\Bigr],
+\label{eq:lowT}
+\end{equation}
+in which every quantity is a zero-temperature count. Figure~\ref{fig:lowT} compares
+Eq.~\eqref{eq:lowT} with the transfer-matrix line. At $p=1$ all gaps equal $1/2$ and
+$q_c=\tfrac32-\tfrac72\,T e^{-1/2T}$, which agrees with the computed line to $2\times10^{-4}$
+up to $T=0.10$; at $p=0.3$ the expansion reduces to $q_c\simeq1.85+T e^{-0.15/T}$ and follows
+the computed line to $2\times10^{-3}$ up to $T=0.08$, departing above, where
+$e^{-\Delta/T}$ is no longer small. The opposite signs of the two shifts are the re-entrance.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=0.95\columnwidth,height=5.4cm,
+  xlabel={$T/J$}, ylabel={$|q_c(T)-q_0|$},
+  xmin=0.03,xmax=0.13,ymin=2e-5,ymax=0.2,
+  ylabel near ticks,xlabel near ticks,
+  xtick={0.04,0.06,0.08,0.10,0.12},
+  xticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  legend style={at={(0.5,-0.28)},anchor=north,legend columns=2,
+                draw=none,fill=none,font=\footnotesize}]
+\addplot[CairoOrange,thick,domain=0.035:0.125,samples=60]
+  {6*x*((1/6)*exp(-0.15/x)+(1/4)*exp(-1.55/x)-(2/3)*exp(-0.85/x)-(1/3)*exp(-1.55/x))};
+\addlegendentry{Eq.~\eqref{eq:lowT}, $p=0.3$}
+\addplot[only marks,mark=*,mark size=1.8pt,CairoOrange] coordinates
+  {(0.04,0.001)(0.06,0.005)(0.08,0.014)(0.10,0.028)(0.12,0.048)};
+\addlegendentry{transfer matrix, $p=0.3$}
+\addplot[ColBlue,thick,dashed,domain=0.05:0.125,samples=60] {3.5*x*exp(-0.5/x)};
+\addlegendentry{Eq.~\eqref{eq:lowT}, $p=1$}
+\addplot[only marks,mark=square*,mark size=1.8pt,ColBlue] coordinates
+  {(0.06,0.00005)(0.08,0.00055)(0.10,0.0025)(0.12,0.0073)};
+\addlegendentry{transfer matrix, $p=1$}
+\node[font=\footnotesize,CairoOrange,anchor=west] at (axis cs:0.033,0.035) {$q_c>q_0$};
+\node[font=\footnotesize,ColBlue,anchor=west] at (axis cs:0.098,0.00012) {$q_c<q_0$};
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{The first-order line from zero-temperature counts. Shift of the coexistence cost
+from its $T=0$ value $q_0=2-p/2$: symbols, exact transfer matrices (the $p=0.3$ and $p=1$
+lines of Figs.~\ref{fig:reentrance} and \ref{fig:pd1}); curves, Eq.~\eqref{eq:lowT} with the gaps and
+degeneracies of Eqs.~\eqref{eq:gapP} and \eqref{eq:gapM}, no parameter adjusted. The shift is positive at
+$p=0.3$ (the three-colour phase expands on heating) and negative at $p=1$.}
+\label{fig:lowT}
+\end{figure}
+
+Three consequences follow. For $p<1$ the cheapest excitation is $\Delta^{(1)}_{\text{Potts}}$,
+so the three-colour phase gains entropy faster and expands on heating, which is the
+re-entrance. For $p>1$ the cheapest excitation in both phases is the $q-p$ swap, with weight
+$1/4$ against $1/3$, so the two-colour phase gains faster and the line tilts the other way.
+All four gaps meet at the same point,
+\begin{equation}
+\boxed{\;p^{*}=1,\ \text{i.e.}\ D_2^{*}=J\;}
+\end{equation}
+which is therefore exact as $T\to0$ -- the gaps are local counts, so this is an identity, not
+a fit -- and matches the numerically bisected value $1.0000\pm0.0002$. At small $T$ the
+line is vertical where the Boltzmann-weighted excitation counts of the two phases balance.
+With $u=(p-1)/T$,
+$\tfrac16e^{-u/2}+\tfrac14e^{3u/2}=\tfrac23e^{u/2}+\tfrac13e^{3u/2}$, i.e.\
+$e^{2u}+8e^{u}-2=0$, so
+\begin{equation}
+D_2^{*}(T)=J+k_BT\ln\!\bigl(3\sqrt2-4\bigr)\simeq J-1.416\,k_BT ,
+\label{eq:slope}
+\end{equation}
+against the measured slope $-1.41$. Every number in Eq.~\eqref{eq:slope} is a
+zero-temperature count -- the weights $1/6$, $1/4$, $2/3$, $1/3$ and the gap slopes
+$\pm\tfrac12$, $-\tfrac32$ in $p$ -- so a finite-temperature phase boundary, both the cost at
+which it straightens and the rate at which it tilts, is read off the $T=0$ structure of the
+two phases, which is the strongest form of the claim of this paper. Because the Hamiltonian
+is symmetric under $p\leftrightarrow q$, the same construction applies to the mirror-image
+first-order line attached to $2p+q=4$, which therefore straightens at $D_3=J$. The
+derivation uses only the segment $0\le p\le 4/3$ on which $p+2q=4$ is the true boundary,
+and $p^{*}=1$ lies inside it. Note that at $p=1$ itself the line is not vertical at any
+$T>0$: there the two phases have equal gaps but unequal weights, $5/12$ against $1$, and
+the line tilts towards the three-colour phase, as in Fig.~\ref{fig:pd1}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\columnwidth,height=5.0cm,
+  xlabel={$p=D_2/J$}, ylabel={excitation gap $\Delta/J$},
+  xmin=0.3,xmax=1.25,ymin=0,ymax=1.0,
+  ylabel near ticks,xlabel near ticks,
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  legend style={at={(0.5,-0.30)},anchor=north,legend columns=1,
+                draw=none,fill=none,font=\footnotesize}]
+\addplot[CairoOrange,very thick,domain=0.3:1.25] {0.5*x};
+\addlegendentry{$\Delta^{(1)}_{\mathrm{Potts}}=p/2$ \ ($g=N/6$)}
+\addplot[ColBlue,very thick,domain=0.3:1.25] {1-0.5*x};
+\addlegendentry{$\Delta^{(1)}_{M}=1-p/2$ \ ($g=2N/3$)}
+\addplot[black!70,very thick,dashed,domain=0.67:1.25] {2-1.5*x};
+\addlegendentry{$\Delta^{(2)}=2-3p/2$, both phases \ ($g=N/4$, $N/3$)}
+\addplot[only marks,mark=*,mark size=1.6pt,black] coordinates {(1.0,0.5)};
+\draw[black!55,dotted] (axis cs:1.0,0)--(axis cs:1.0,0.5);
+\node[font=\footnotesize,anchor=west] at (axis cs:1.02,0.14) {$p^{*}=1$};
+\node[font=\footnotesize,anchor=west] at (axis cs:0.32,0.94) {on $p+2q=4$};
+\end{axis}
+\end{tikzpicture}
+\caption{The lowest excitations of the two phases on the coexistence line, from exhaustive
+enumeration on $4\times4$ and $6\times4$ tori, which reproduces these lines and
+degeneracies exactly. All gaps meet at $D_2=J$, where the first-order line is vertical and
+the re-entrance disappears. Below it the three-colour phase has the cheapest excitation;
+above it both phases share the $q-p$ swap and differ only in its weight.}
+\label{fig:pstar}
+\end{figure}
+
+\section{Designing a lattice to order}
+\label{sec:design}
+
+\subsection{Protocol and certificates}
+
+Every graph can be written as a bipartite backbone plus a set $F$ of added links, and odd
+cycles arise only from links placed \emph{inside} one sublattice; a link between the two
+sides creates no odd cycle. Design therefore means choosing a
+backbone and an intra-sublattice link set, and the useful statement is that the construction
+can be made to carry its own proof. Deleting one endpoint of every link destroys them all,
+so the minimum independent transversal is bounded above by the size of the smallest
+\emph{independent} vertex cover of the link set -- not by its cardinality. When $F$ is a
+matching inside one sublattice, one endpoint per link is such a cover, and the bound is
+$|F|$; a vertex cover is not independent in general, for instance when links in both
+sublattices meet at a backbone bond. A packing of vertex-disjoint odd cycles bounds the
+transversal below. The covering condition has a simple meaning: the links of $F$ join sites
+that the backbone colouring makes equal, and an independent cover is exactly a set of sites
+that can be moved to the new colour while every other site keeps its old one. A design that
+meets the bound therefore only \emph{adds} a colour. Cairo is not of this kind: its pairing
+bonds lie between threefold sites, yet its ground state puts the expensive colour on fourfold
+sites, each of which cuts four pentagons, and pays for that by recolouring part of the
+backbone (half of the $\beta$ sites change between the two old colours). When the two bounds agree the designed
+$\fexp$ is proven minimal. That fixes the energy only if no larger transversal lowers it by
+shrinking $\fmid$ (Sec.~\ref{sec:T0}) and the ground state is unfrustrated; both have to be
+checked, by an independent-set bound as in Sec.~\ref{sec:closed} or by an exact solver. This is a planted-instance construction in the sense of planted colourings in constraint
+satisfaction~\cite{Krzakala2009} and of planted spin-glass benchmarks~\cite{Hamze2018,Hamze2020},
+here with on-site costs and a planar embedding.
+
+A minimal worked example is a brick-wall honeycomb of $72$ sites with nine
+vertex-disjoint chords inside one sublattice, which meets a specification of maximum coordination $4$,
+$\fexp=1/8$ and planar embedding. The two bounds coincide (nine chord endpoints above, nine
+disjoint triangles below), the protocol writes down the colouring, $\fmid=3/8$ and
+$E=0.4\cdot27+0.7\cdot9=17.1$ at $(p,q)=(0.4,0.7)$, and an exact CP-SAT solution reproduces
+all three. Moving four of the chords into the other sublattice raises $\fmid$ to $31/72$,
+again as predicted. Figure~\ref{fig:designed} shows the protocol on a Cairo-type lattice
+with three bands of pairing density $x=1/4$, $1/2$ and $1$.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.98\columnwidth}{!}{\input{fig_designed.tex}}
+\caption{A designed lattice and its ground state. Fourfold sites (large dots) sit on a
+square lattice; edge sites (small dots), threefold where paired and twofold otherwise, sit on
+its edges, and the heavy black bonds are
+the pairings that create odd cycles, at density $x=1/4$, $1/2$ and $1$ in the three bands
+from bottom to top (open boundaries, $173$ sites). Colours are the exact CP-SAT ground
+state at $(p,q)=(0.4,0.7)$: blue costs nothing, green costs $p$, red costs $q$. In the two
+dilute bands every pairing is isolated, and the exact solution places one expensive site on
+each, as the protocol prescribes: $4$ and $8$ red sites for $4$ and $8$ pairings. In the
+dense band $13$ red sites serve $16$ pairings ($32$ pentagons), because one fourfold site
+cuts several cycles; there the protocol's two bounds no longer meet and the transversal must
+be found as in Sec.~\ref{sec:closed}.}
+\label{fig:designed}
+\end{figure}
+
+\subsection{What cannot be designed}
+
+Zero-temperature composition is fully designable; thermal order is not. Diluting the
+pairings to a fraction $x$ tunes $\fexp$, but $T_c$ does not follow. Across
+fifteen stripe layouts $(w,g)$ -- $w$ paired columns followed by $g$ unpaired ones -- we
+find that order is controlled neither by the density nor by the connectivity of the paired
+set, but by whether the ground state spontaneously \emph{doubles} the structural period
+$P=\mathrm{lcm}(2,w+g)$. Where it does not, the residual degeneracy is local and the second
+transfer-matrix eigenvalue dies within one period, so there is nothing to order; where it
+does, neighbouring stripes lock with alternating sign. The order is an ordinary broken
+translation, not a topological one. Relative to the backbone colouring, the sites that
+exchange the two old colours form a region bounded by pairing bonds and transversal sites,
+and in some layouts every ground state on a finite torus has such a region winding around
+it; but forbidding the winding costs an energy that stays finite as the circumference grows
+(exact min-plus transfer matrices, $L\le10$: between $0.01J$ and about $2J$ per stripe), so
+the winding is not protected at any $T>0$, and layouts without it, such as $(3,1)$, order
+all the same. The criterion held for all fifteen
+layouts at both costs examined, including three whose behaviour we predicted from the $T=0$
+period before computing the transition (Table~\ref{tab:layout}). It is an empirical rule
+for this family, not a theorem.
+
+\begin{table}[t]
+\caption{Thermal order is a commensurability condition (selected layouts, $p=0.1$; ``period
+doubles'' and ``order'' refer to $q=0.5$ and $q=1.05$ unless stated). Values other than
+Cairo, $(7,1)$ and $(3,1)$ are from transfer matrices with $L\le10$, which at $x=3/4$ ran
+about $0.01$ below Monte Carlo; ``no'' means no transition was found for $L\le10$.
+Two layouts with the same density
+$x=3/4$ differ in whether they order, so density is not the criterion; an isolated and a
+connected layout at $x=1/2$ are both disordered while a third at the same density orders, so
+connectivity is not the criterion either. There is no threshold in $x$: ordered layouts occur
+down to $x=3/8$ and disordered ones up to $x=4/5$. The cleanest case is $(3,5)$, where the
+same geometry doubles its period, and orders, only at the larger cost.}
+\label{tab:layout}
+\begin{ruledtabular}
+\begin{tabular}{llccc}
+layout $(w,g)$ & $x$ & period doubles & order & $T_c$ ($q=1.05$)\\
+\hline
+Cairo        & $1$   & --- & yes & $0.2568$\\
+$(7,1)$      & $7/8$ & yes & yes & $0.2446(5)$\\
+$(5,1)$      & $5/6$ & yes & yes & $0.234$\\
+$(4,1)$      & $4/5$ & no  & \textbf{no} & ---\\
+$(3,1)$      & $3/4$ & yes & yes & $0.2569$\\
+$(6,2)$      & $3/4$ & no  & \textbf{no} & ---\\
+$(3,3)$      & $1/2$ & yes & yes & $0.179$\\
+$(1,1),(2,2)$& $1/2$ & no  & \textbf{no} & ---\\
+$(3,5)$      & $3/8$ & only at $q{=}1.05$ & only there & $0.124$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+A second negative result delimits what a crease in Eq.~\eqref{eq:env} is worth. In the $x=3/4$
+layout at $p=0.1$ the envelope has creases at $q=1.05$ and $1.10$, where the two competing
+transversals differ only by independent local rearrangements; the residual entropy
+\emph{at} each crease exceeds that of either neighbouring phase (by $0.008$--$0.017$ per
+site), and on heating the creases broaden into crossovers instead of opening into
+first-order lines. In the cases we examined, only a crease
+separating phases that use different numbers of colours survived heating. The diagnostic is therefore the ground-state
+degeneracy at the crease, computable without any thermodynamics.
+
+\section{Conclusions}
+\label{sec:concl}
+
+We have studied the antiferromagnetic three-state Potts model with two independent on-site
+costs on the Cairo pentagonal lattice, a corner of a fifty-year-old model family that, as
+far as we can find, has not been mapped: the classic treatments restricted themselves to
+ferromagnetic couplings and to the symmetric mirror line.
+
+Four results seem to us worth carrying away. First, the zero-field lattice behaves like neither class of the quadrangulation rule,
+although it has the coordination pattern of the diced lattice: it is non-critical at $T=0$,
+with a residual entropy of $0.3743$ per site and a correlation length below one lattice
+spacing. Second, in the unfrustrated phase the
+ground-state energy is an envelope over independent odd-cycle transversals with two graph
+fractions as coefficients; on Cairo the minimizer is unique up to lattice symmetry and locks the expensive colour at
+a fraction $1/6$ independently of the costs; together with the frustration
+density of the best two-colouring they fix the zero-temperature phase diagram in closed
+form, a kite whose two inequivalent corners display the two kinds of mirror line. Third -- and this is the result we would single out -- the finite-temperature
+phase boundary is quantitatively predicted by those same zero-temperature quantities: the
+first-order line straightens at $D_2=J$ exactly, because that is where all the lowest
+excitations of the two phases -- removing an expensive site from the three-colour state,
+adding one to the two-colour state, and swapping the two costed colours -- cost the same,
+and the rate at which that point moves, $\ln(3\sqrt2-4)\simeq-1.416$, follows from their
+zero-temperature degeneracies. Fourth, running the
+dictionary backwards gives a design protocol with certificates of transversal minimality, together with a
+statement of its limit: what can be ordered is decided by what can be broken, and in the
+stripe layouts we examined a layout orders exactly when its ground state doubles the
+structural period.
+
+We have been careful to separate what is forced by symmetry, what is forced by
+combinatorics, and what is numerical. The $C_{3v}$ organization of the cost plane and the
+Ashkin--Teller-to-four-state-Potts topology are inherited, not new; the claims of this work
+rest on the combinatorial layer, and the most useful of them -- Eq.~\eqref{eq:slope} --
+contains no fitted parameter at all.
+
+The three lattices compared here sit at successive values of one integer, the chromatic
+number $\chi$ of the graph relative to the number of Potts states. On the diced lattice
+$\chi=2<3$: a colour is to spare, and the larger cost drops out of the ground state. On Cairo
+$\chi=3$: all three colours are needed, and the expensive one sits on a vertex transversal,
+while the edge transversal $b_{\min}$ only places the phase boundary. One step further,
+$\chi=4>3$, the roles shift by one. On the triakis triangular lattice (the triangular lattice
+with a threefold site added in every triangle) each triangle and its centre form a complete
+graph $K_4$, which three colours cannot colour properly; every $K_4$ needs a frustrated bond,
+a triangular bond serves two of them, and the bound of $1/3$ frustrated bond per site is
+attained by two-colouring the triangular sites as an Ising antiferromagnet and giving all
+centres the third colour. The edge transversal, which on Cairo set the boundary, is there
+the zero-cost ground state itself. The three lattices can be connected without changing the
+set of sites, by adding links between sites that the previous colouring makes equal; how the
+finite-temperature results of this paper change along such a sequence is a natural next
+question.
+
+Several directions remain open. The universality class of the transition in the diluted
+layouts is not settled; the exponents in the crossover region near the mirror rays require
+larger cylinders; and whether the planted instances built by the protocol are
+computationally hard, which would determine their value as benchmarks, we have not tested.
+It would also be natural to ask why Cairo's colouring
+ensemble is non-critical when the kagome one is critical. Our derivation of $D_2^{*}=J$ used
+only local excitation counts, so on another lattice the reversal point should follow from
+its own counts; whether it is likewise fixed by the zero-temperature boundary invariants --
+on Cairo it coincides with $c_c/2$ -- we leave to a separate study of lattices that share
+Cairo's composition but not its boundary, of which the truncated diced lattice is the first
+example.
+
+
+\begin{acknowledgments}
+This research was supported by the National Research Foundation (NRF) of Korea funded by the
+Korean Government (NRF-2023R1A2C1006050).
+\end{acknowledgments}
+
+\section*{Data availability}
+The transfer-matrix and Monte Carlo codes and the data behind the figures are available at
+\url{https://github.com/cywon-commits/Cairo_Potts_Model}.
+
+\begin{thebibliography}{99}
+\bibitem{Potts1952} R.~B. Potts, Proc. Cambridge Philos. Soc. \textbf{48}, 106 (1952).
+\bibitem{Wu1982} F.~Y. Wu, Rev. Mod. Phys. \textbf{54}, 235 (1982).
+\bibitem{Lieb1967} E.~H. Lieb, Phys. Rev. \textbf{162}, 162 (1967).
+\bibitem{Baxter1970} R.~J. Baxter, J. Math. Phys. \textbf{11}, 784 (1970).
+\bibitem{HuseRutenberg1992} D.~A. Huse and A.~D. Rutenberg,
+  Phys. Rev. B \textbf{45}, 7536 (1992).
+\bibitem{Nijs1982} M.~P.~M. den Nijs, M.~P. Nightingale, and M. Schick,
+  Phys. Rev. B \textbf{26}, 2490 (1982).
+\bibitem{Kotecky2008} R. Koteck\'y, J. Salas, and A.~D. Sokal,
+  Phys. Rev. Lett. \textbf{101}, 030601 (2008); arXiv:0802.2270.
+\bibitem{Kotecky2014} R. Koteck\'y, A.~D. Sokal, and J.~M. Swart,
+  Commun. Math. Phys. \textbf{330}, 1339 (2014); arXiv:1205.4472.
+\bibitem{LvPRE2018} J.-P. Lv, Y. Deng, J.~L. Jacobsen, J. Salas, and A.~D. Sokal,
+  Phys. Rev. E \textbf{97}, 040104(R) (2018); arXiv:1712.07047.
+\bibitem{LvJPA2018} J.-P. Lv, Y. Deng, J.~L. Jacobsen, and J. Salas,
+  J. Phys. A \textbf{51}, 365001 (2018); arXiv:1804.08911.
+\bibitem{BerkerWortis1976} A.~N. Berker and M. Wortis,
+  Phys. Rev. B \textbf{14}, 4946 (1976).
+\bibitem{Baxter1982} R.~J. Baxter, \emph{Exactly Solved Models in Statistical Mechanics}
+  (Academic, London, 1982).
+\bibitem{Fisher1959} M.~E. Fisher, Phys. Rev. \textbf{113}, 969 (1959).
+\bibitem{Syozi1972} I. Syozi, in \emph{Phase Transitions and Critical Phenomena},
+  edited by C. Domb and M.~S. Green (Academic, London, 1972), Vol.~1.
+\bibitem{BEG1971} M. Blume, V.~J. Emery, and R.~B. Griffiths,
+  Phys. Rev. A \textbf{4}, 1071 (1971).
+\bibitem{Staggered2004} H. Otsuka and Y. Okabe,
+  Phys. Rev. Lett. \textbf{93}, 120601 (2004); arXiv:cond-mat/0408444.
+\bibitem{Staggered2006} Y. Okabe and H. Otsuka,
+  \emph{Monte Carlo study of the antiferromagnetic three-state Potts
+  model with a staggered polarization field on the square lattice},
+  J. Phys. A \textbf{39}, no.~29 (2006), doi:10.1088/0305-4470/39/29/006;
+  arXiv:cond-mat/0606225.
+\bibitem{Urumov2002} V. Urumov, J. Phys. A \textbf{35}, 7317 (2002).
+\bibitem{Rojas2012} M. Rojas, O. Rojas, and S.~M. de Souza,
+  Phys. Rev. E \textbf{86}, 051116 (2012).
+\bibitem{Ressouche2009} E. Ressouche, V. Simonet, B. Canals, M. Gospodinov, and V. Skumryev,
+  Phys. Rev. Lett. \textbf{103}, 267204 (2009).
+\bibitem{Rousochatzakis2012} I. Rousochatzakis, A.~M. L\"auchli, and R. Moessner,
+  Phys. Rev. B \textbf{85}, 104415 (2012).
+\bibitem{Beauvois2020} K. Beauvois, V. Simonet, S. Petit, J. Robert,
+  F. Bourdarot, M. Gospodinov, A.~A. Mukhin, R. Ballou, V. Skumryev, and
+  E. Ressouche, Phys. Rev. Lett. \textbf{124}, 127202 (2020).
+\bibitem{Hamze2018} F. Hamze \emph{et al.},
+  Phys. Rev. E \textbf{97}, 043303 (2018).
+\bibitem{Hamze2020} F. Hamze \emph{et al.},
+  Phys. Rev. E \textbf{101}, 052102 (2020).
+\bibitem{Krzakala2009} F. Krz\k{a}ka{\l}a and L. Zdeborov\'a,
+  Phys. Rev. Lett. \textbf{102}, 238701 (2009); arXiv:0901.2130.
+\end{thebibliography}
+
+\end{document}
